@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: my-simple-app-container
-        image: 4dmitryh/my-app:
+        image: 4dmitryh/my-app:v1
         ports:
         - containerPort: 8080
