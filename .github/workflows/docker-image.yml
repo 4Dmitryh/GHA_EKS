@@ -1,0 +1,14 @@
+name: Kubernets CI
+on:
+  push:
+    branches:
+      - main
+jobs:
+  my-app-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
+        
+      - name: Build Docker Image
+        run: "docker build -t 4dmitryh/my-app:$GITHUB_SHA ."
