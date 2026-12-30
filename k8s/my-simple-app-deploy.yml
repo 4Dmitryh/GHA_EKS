@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: my-simple-app-container
-          image: 4dmitryh/my-app:$SHORT_SHA
+          image: 4dmitryh/my-app:1dc4100
           ports:
             - containerPort: 8080
