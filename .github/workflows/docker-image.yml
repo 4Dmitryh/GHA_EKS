@@ -31,3 +31,11 @@ jobs:
         run: |
             SHORT_SHA=${GITHUB_SHA::7}
             yq -i '.spec.template.spec.containers[0].image = "4dmitryh/my-app:$SHORT_SHA"' ./k8s/my-simple-app-deploy.yml
+
+      - name: Commit deployment file changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions@noreply"
+          git add k8s/my-simple-app-deploy.yml
+          git commit -m "docker tag updated by GHA"
+          
